@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { type CottageId } from './cottages';
-import { YellowHouse } from './hp/YellowHouse';
 import { PurpleHouse } from './hunt/PurpleHouse';
-import { BlueHouse } from './magic/BlueHouse';
-import { GreenHouse } from './memory/GreenHouse';
-import { RedHouse } from './robo/RedHouse';
 import { SnowVillage } from './SnowVillage';
+import { BattleGame } from './xmas/battle/BattleGame';
+import { MemoryGame } from './xmas/memory/MemoryGame';
+import { SnakeGame } from './xmas/snake/SnakeGame';
+import { TicGame } from './xmas/tic/TicGame';
 
 type SnowExperienceProps = {
   onMark: () => void;
@@ -34,16 +34,16 @@ export const SnowExperience = ({ onMark, visible }: SnowExperienceProps) => {
   };
 
   if (house === 'red') {
-    return <RedHouse alreadyDone={done.red} onBack={handleBack} onWin={() => handleWin('red')} />;
+    return <SnakeGame alreadyDone={done.red} onBack={handleBack} onWin={() => handleWin('red')} />;
   }
   if (house === 'blue') {
-    return <BlueHouse alreadyDone={done.blue} onBack={handleBack} onWin={() => handleWin('blue')} />;
+    return <BattleGame alreadyDone={done.blue} onBack={handleBack} onWin={() => handleWin('blue')} />;
   }
   if (house === 'green') {
-    return <GreenHouse alreadyDone={done.green} onBack={handleBack} onWin={() => handleWin('green')} />;
+    return <MemoryGame alreadyDone={done.green} onBack={handleBack} onWin={() => handleWin('green')} />;
   }
   if (house === 'yellow') {
-    return <YellowHouse alreadyDone={done.yellow} onBack={handleBack} onWin={() => handleWin('yellow')} />;
+    return <TicGame alreadyDone={done.yellow} onBack={handleBack} onWin={() => handleWin('yellow')} />;
   }
   if (house === 'purple') {
     return <PurpleHouse alreadyDone={done.purple} onBack={handleBack} onWin={() => handleWin('purple')} />;

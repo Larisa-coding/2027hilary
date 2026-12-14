@@ -19,7 +19,7 @@ export const HouseShell = ({ tone, kicker, title, lead, alreadyDone, onBack, chi
     <main className={styles.shell} data-tone={tone}>
       <header className={styles.header}>
         <button type="button" className={styles.back} onClick={handleBack} data-testid="back-village">
-          К деревне
+          Назад в деревню
         </button>
         <p className={styles.kicker}>{kicker}</p>
         <h1 className={styles.title}>{title}</h1>

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type PointerEvent, type TouchEvent as ReactTouchEvent } from 'react';
 import { cls } from '../utils/cls';
 import { COTTAGES, type CottageId } from './cottages';
 import { clearedRatio, eraseStroke, paintSnow, type Point } from './snowPaint';
@@ -144,6 +144,14 @@ export const SnowVillage = ({ revealed, done, visible, onReveal, onOpen, onMark 
   };
   const handleMark = () => onMark();
 
+  const handleMarkPointerDown = (event: PointerEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+  };
+
+  const handleMarkTouchMove = (event: ReactTouchEvent<HTMLButtonElement>) => {
+    if (event.cancelable) event.preventDefault();
+  };
+
   const hint = revealed
     ? 'Домики проснулись. Нажми на любой.'
     : ratio > 0.08
@@ -204,10 +212,19 @@ export const SnowVillage = ({ revealed, done, visible, onReveal, onOpen, onMark 
         {revealed && doneCount === COTTAGES.length && (
           <p className={styles.allDone}>Все пять домиков светятся. Ты обошла всю деревню.</p>
         )}
-        <button type="button" className={styles.mark} onClick={handleMark} data-testid="open-mark">
-          Миссия Марка
-        </button>
       </div>
+      <button
+        type="button"
+        className={styles.mark}
+        style={{ top: frame.height - 56, left: 16 }}
+        draggable={false}
+        onClick={handleMark}
+        onPointerDown={handleMarkPointerDown}
+        onTouchMove={handleMarkTouchMove}
+        data-testid="open-mark"
+      >
+        Миссия Иларии
+      </button>
     </div>
   );
 };

@@ -19,7 +19,7 @@ export const WinBanner = ({ praise, detail, onBack, onAgain, squish = false }: W
       <h2>{praise}</h2>
       <p>{detail}</p>
       <button type="button" className={styles.back} onClick={handleBack} data-testid="praise-back">
-        К деревне
+        Назад в деревню
       </button>
       {onAgain && (
         <button type="button" className={styles.again} onClick={handleAgain}>

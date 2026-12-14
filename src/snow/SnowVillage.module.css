@@ -142,17 +142,32 @@
 
 .mark {
   position: absolute;
-  z-index: 4;
-  left: 8px;
-  bottom: 8px;
-  min-height: 36px;
+  z-index: 8;
+  width: max-content;
+  min-height: 44px;
   border: 0;
   border-radius: 999px;
-  padding: 6px 10px;
-  background: rgba(36, 20, 71, 0.45);
+  padding: 8px 14px;
+  background: rgba(36, 20, 71, 0.72);
   color: #fff;
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-size: 0.95rem;
+  font-weight: 800;
+  white-space: nowrap;
+  flex: none;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-drag: none;
+  animation: none;
+  translate: none;
+  scale: none;
+  rotate: none;
+  transform: none;
+}
+
+.mark:active {
+  transform: none;
+  scale: none;
+  translate: none;
 }
 
 .allDone {
