@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useSound } from '../../hooks/useSound';
 import { cls } from '../../utils/cls';
 import { HouseShell } from '../HouseShell';
+import { PRAISE } from '../praise';
 import { shuffle } from '../shuffle';
 import { WinBanner } from '../WinBanner';
 import { ROBO_CHALLENGES, type RoboChallenge } from './challenges';
@@ -92,45 +93,26 @@ export const RedHouse = ({ alreadyDone, onBack, onWin }: RedHouseProps) => {
     <HouseShell
       tone="red"
       kicker="Красный домик"
-      title="РобоЛоги"
-      lead="Хилари, вы с другом играете в РобоЛоги. У робота Пипа странный лог. Почини восемь записей — и уровень будет пройден."
+      title="Роблокс"
+      lead="Илария, вы с другом играете в Роблокс. Восемь коротких заданий: обби, аватар, геймпасс и стройка."
       alreadyDone={alreadyDone && !won}
       onBack={onBack}
     >
       {won ? (
         <WinBanner
-          title="Лог чистый"
-          text="Пип дописал: «Хилари и друг — лучшая команда». Маленький сквиш-робот мигает лампочкой. Уровень пройден."
+          praise={PRAISE.red}
+          detail="Восемь заданий Роблокса позади. Можно звать друга в следующий обби."
+          onBack={onBack}
           onAgain={handleAgain}
         />
       ) : (
         <section className={styles.play} aria-labelledby="robo-prompt">
           <p className={styles.count}>
-            Запись {index + 1} из {ROBO_CHALLENGES.length}
+            Задание {index + 1} из {ROBO_CHALLENGES.length}
           </p>
           <h2 id="robo-prompt" className={styles.prompt}>
             {challenge.prompt}
           </h2>
-          {challenge.kind === 'bug' && (
-            <div className={styles.log} role="group" aria-label="Строки лога">
-              {challenge.lines.map((line) => {
-                const isMiss = missed.includes(line.id);
-                const isRight = solved && line.id === challenge.correctId;
-                return (
-                  <button
-                    key={line.id}
-                    type="button"
-                    className={cls(isMiss && styles.miss, isRight && styles.right)}
-                    onClick={() => handlePick(line.id, challenge.correctId, challenge.hint, challenge.praise)}
-                    disabled={solved || isMiss}
-                    data-testid={`robo-${line.id}`}
-                  >
-                    {line.text}
-                  </button>
-                );
-              })}
-            </div>
-          )}
           {challenge.kind === 'choice' && (
             <div className={styles.options} role="group" aria-label={challenge.prompt}>
               {challenge.options.map((option) => {

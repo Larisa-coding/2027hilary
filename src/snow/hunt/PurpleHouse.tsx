@@ -1,10 +1,24 @@
-import { useState } from 'react';
+import { useCallback, useRef, useState, type ReactNode } from 'react';
+import { ClueModal } from '../../components/ClueModal';
+import {
+  ArmchairArt,
+  BookshelfArt,
+  LampsArt,
+  PlantsArt,
+  RoomTreeArt,
+  SofaArt,
+  TableArt,
+  TvArt,
+  WardrobeArt,
+  WindowArt,
+} from '../../components/roomArt';
+import { Toast } from '../../components/Toast';
 import { useSound } from '../../hooks/useSound';
 import { cls } from '../../utils/cls';
 import { HouseShell } from '../HouseShell';
-import { SquishFace } from '../SquishFace';
+import { PRAISE } from '../praise';
 import { WinBanner } from '../WinBanner';
-import { HUNT_COPY, ROOMS, type RoomId } from './rooms';
+import { CLUES, CLUE_ORDER, HERRING_LINES, HUNT_IDS, HUNT_LABELS, type HuntId } from './clues';
 import styles from './PurpleHouse.module.css';
 
 type PurpleHouseProps = {
@@ -13,172 +27,144 @@ type PurpleHouseProps = {
   onWin: () => void;
 };
 
-const PATH: RoomId[] = ['hall', 'kitchen', 'bedroom', 'bath'];
+const BathArt = ({ showGift }: { showGift: boolean }) => (
+  <svg viewBox="0 0 220 110" aria-hidden="true">
+    <path d="M28 48 h164 v18 c0 24-36 36-82 36 s-82-12-82-36 z" fill="#f7fbff" stroke="#7eb8d8" strokeWidth="4" />
+    <ellipse cx="110" cy="50" rx="78" ry="16" fill="#bfe6ff" />
+    <circle cx="78" cy="44" r="7" fill="#fff" opacity="0.9" />
+    <circle cx="104" cy="38" r="5" fill="#fff" />
+    <circle cx="126" cy="46" r="6" fill="#fff" opacity="0.85" />
+    <circle cx="148" cy="40" r="4" fill="#fff" />
+    <rect x="102" y="18" width="16" height="22" rx="4" fill="#c9d5e2" />
+    {showGift && (
+      <g>
+        <rect x="132" y="22" width="36" height="24" rx="3" fill="#d64545" />
+        <rect x="146" y="22" width="8" height="24" fill="#f3e2a4" />
+        <rect x="132" y="30" width="36" height="6" fill="#f3e2a4" />
+      </g>
+    )}
+  </svg>
+);
+
+const ART: Record<HuntId, (showGift: boolean) => ReactNode> = {
+  sofa: () => <SofaArt />,
+  table: () => <TableArt showNote />,
+  tv: () => <TvArt />,
+  tree: () => <RoomTreeArt />,
+  bookshelf: () => <BookshelfArt />,
+  armchair: () => <ArmchairArt />,
+  window: () => <WindowArt />,
+  plants: () => <PlantsArt />,
+  wardrobe: () => <WardrobeArt />,
+  lamp: () => <LampsArt />,
+  bath: (showGift) => <BathArt showGift={showGift} />,
+};
 
 export const PurpleHouse = ({ alreadyDone, onBack, onWin }: PurpleHouseProps) => {
   const sound = useSound();
-  const [room, setRoom] = useState<RoomId>('hall');
   const [step, setStep] = useState(0);
-  const [clue, setClue] = useState(HUNT_COPY.start);
+  const [clue, setClue] = useState<string | null>(null);
   const [found, setFound] = useState(false);
+  const [toast, setToast] = useState<{ id: number; text: string } | null>(null);
+  const herringRef = useRef(0);
+  const closingRef = useRef(false);
+  const bathStep = CLUE_ORDER.indexOf('bath');
 
-  const handleRoom = (id: RoomId) => setRoom(id);
+  const handleCloseToast = useCallback(() => setToast(null), []);
 
-  const handleObject = () => {
-    if (found) return;
-    if (room === 'hall') {
-      if (step === 0) {
-        setStep(1);
-        setClue(HUNT_COPY.hallClue);
-        sound.play('correct');
-        return;
-      }
-      setClue(HUNT_COPY.hallAgain);
-      return;
-    }
-    if (room === 'kitchen') {
-      if (step < 1) {
-        setClue(HUNT_COPY.kitchenEarly);
-        return;
-      }
-      if (step === 1) {
-        setStep(2);
-        setClue(HUNT_COPY.kitchenClue);
-        sound.play('correct');
-        return;
-      }
-      setClue(HUNT_COPY.kitchenAgain);
-      return;
-    }
-    if (room === 'bedroom') {
-      if (step < 2) {
-        setClue(HUNT_COPY.bedEarly);
-        return;
-      }
-      if (step === 2) {
-        setStep(3);
-        setClue(HUNT_COPY.bedClue);
-        sound.play('correct');
-        return;
-      }
-      setClue(HUNT_COPY.bedAgain);
-      return;
-    }
-    if (room === 'living') {
-      setClue(HUNT_COPY.living);
-      return;
-    }
-    if (step < 3) {
-      setClue(HUNT_COPY.bathEarly);
-      return;
-    }
-    setFound(true);
-    setClue(HUNT_COPY.foundBody);
-    onWin();
-    sound.play('gift');
+  const showToast = (text: string) => {
+    herringRef.current += 1;
+    setToast({ id: herringRef.current, text });
   };
 
-  const handleAgain = () => {
-    setRoom('hall');
-    setStep(0);
-    setClue(HUNT_COPY.start);
-    setFound(false);
+  const handlePick = (id: HuntId) => {
+    if (found || clue) return;
+    if (id === 'bath' && step >= bathStep) {
+      setToast(null);
+      setFound(true);
+      onWin();
+      sound.play('gift');
+      return;
+    }
+    if (id === 'bath' && step < bathStep) {
+      showToast('Сюда ещё рано. Сначала дочитай записки.');
+      return;
+    }
+    const expected = CLUE_ORDER[step];
+    if (id === expected && id !== 'bath') {
+      const nextClue = CLUES[step];
+      if (!nextClue) return;
+      closingRef.current = false;
+      setToast(null);
+      setClue(nextClue);
+      sound.play('correct');
+      return;
+    }
+    const previous = CLUE_ORDER.indexOf(id);
+    if (previous >= 0 && previous < step) {
+      showToast('Эту записку ты уже читала.');
+      return;
+    }
+    const line = HERRING_LINES[herringRef.current % HERRING_LINES.length] ?? HERRING_LINES[0];
+    showToast(line);
   };
 
-  const current = ROOMS.find((item) => item.id === room);
+  const handleCloseClue = () => {
+    if (closingRef.current) return;
+    closingRef.current = true;
+    setClue(null);
+    setStep((value) => value + 1);
+  };
+
+  const latest = step === 0 ? 'На столе лежит записка. Нажми на неё.' : (CLUES[step - 1] ?? '');
 
   return (
     <HouseShell
       tone="purple"
       kicker="Сиреневый домик"
       title="Охота за подарком"
-      lead="Подарок где-то в домике. Читай подсказки и ходи из комнаты в комнату. Гостиная умеет отвлекать."
+      lead="Одна комната. Тыкай в вещи и читай записки. Подарок появится только после последней."
       alreadyDone={alreadyDone && !found}
       onBack={onBack}
     >
-      {found ? (
-        <WinBanner title={HUNT_COPY.foundTitle} text={HUNT_COPY.foundBody} onAgain={handleAgain} />
-      ) : (
-        <>
-          <p className={styles.path} aria-label="Путь подсказок">
-            {PATH.map((id, index) => {
-              const meta = ROOMS.find((item) => item.id === id);
-              return (
-                <span key={id} data-on={step > index}>
-                  {index > 0 ? '→ ' : ''}
-                  {meta?.title}
-                </span>
-              );
-            })}
-          </p>
-          <p className={styles.clue} role="status" data-testid="hunt-clue">
-            {clue}
-          </p>
-          <div className={styles.rooms} role="tablist" aria-label="Комнаты">
-            {ROOMS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={item.id === room}
-                className={cls(styles.room, item.id === room && styles.roomOn)}
-                onClick={() => handleRoom(item.id)}
-                data-testid={`room-${item.id}`}
-              >
-                {item.title}
-              </button>
-            ))}
-          </div>
-          <div className={styles.scene} data-testid="hunt-scene">
-            <div className={cls(styles.art, styles[room])} aria-hidden="true">
-              {room === 'hall' && (
-                <>
-                  <span className={cls(styles.prop, styles.door)} />
-                  <span className={cls(styles.prop, styles.knob)} />
-                  <span className={cls(styles.prop, styles.rug)} />
-                  <span className={cls(styles.prop, styles.notePaper)} />
-                </>
-              )}
-              {room === 'kitchen' && (
-                <>
-                  <span className={cls(styles.prop, styles.steam)} />
-                  <span className={cls(styles.prop, styles.mug)} />
-                  <span className={cls(styles.prop, styles.cookie)} />
-                </>
-              )}
-              {room === 'bedroom' && (
-                <>
-                  <span className={cls(styles.prop, styles.bed)} />
-                  <span className={cls(styles.prop, styles.pillow)} />
-                  <span className={cls(styles.prop, styles.bedSquish)}>
-                    <SquishFace color="#ff8fab" size={64} />
-                  </span>
-                </>
-              )}
-              {room === 'living' && (
-                <>
-                  <span className={cls(styles.prop, styles.lights)} />
-                  <span className={cls(styles.prop, styles.sofaBack)} />
-                  <span className={cls(styles.prop, styles.sofa)} />
-                </>
-              )}
-              {room === 'bath' && (
-                <>
-                  <span className={cls(styles.prop, styles.mirror)} />
-                  <span className={cls(styles.prop, styles.towel)} />
-                  <span className={cls(styles.prop, styles.faucet)} />
-                  <span className={cls(styles.prop, styles.tub)} />
-                  <span className={cls(styles.prop, styles.water)} />
-                  <span className={cls(styles.prop, styles.bubbles)} />
-                </>
-              )}
-            </div>
-            <button type="button" className={styles.object} onClick={handleObject} data-testid="hunt-object">
-              {current?.objectLabel}
-            </button>
-          </div>
-        </>
+      {found && (
+        <WinBanner
+          praise={PRAISE.purple}
+          detail="Подарок всплыл в пене. Он ждёт тебя там, где часто много пены, — в настоящей ванной."
+          onBack={onBack}
+          squish
+        />
       )}
+      {!found && (
+        <p className={styles.note} role="status" data-testid="hunt-clue">
+          {latest}
+        </p>
+      )}
+      <div className={styles.stage} data-testid="hunt-scene">
+        <div className={styles.rug} aria-hidden="true" />
+        {HUNT_IDS.map((id) => {
+          const guided = !found && id === 'bath' && step >= bathStep;
+          const fresh = !found && id === 'table' && step === 0;
+          return (
+            <button
+              key={id}
+              type="button"
+              className={cls(styles.hotspot, styles[id], guided && styles.guided, fresh && styles.fresh)}
+              onClick={() => handlePick(id)}
+              aria-label={HUNT_LABELS[id]}
+              data-testid={`spot-${id}`}
+              data-gift={id === 'bath' && found ? 'yes' : undefined}
+              disabled={found}
+            >
+              {ART[id](found && id === 'bath')}
+              <span className={styles.caption}>{HUNT_LABELS[id]}</span>
+              {guided && <span className={styles.arrow}>Сюда</span>}
+            </button>
+          );
+        })}
+      </div>
+      {clue && <ClueModal text={clue} onClose={handleCloseClue} />}
+      {toast && !found && <Toast text={toast.text} nonce={toast.id} onClose={handleCloseToast} />}
     </HouseShell>
   );
 };

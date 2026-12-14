@@ -1,8 +1,12 @@
 .screen {
-  height: 100dvh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
   display: grid;
   place-items: center;
-  overflow: hidden;
   background:
     radial-gradient(circle at 82% 10%, rgba(255, 236, 180, 0.55), transparent 16%),
     linear-gradient(180deg, #241447 0%, #6d3d78 46%, #f0b7c4 100%);
@@ -11,8 +15,7 @@
 
 .stage {
   position: relative;
-  width: min(100vw, calc(100dvh * 720 / 1280));
-  aspect-ratio: 720 / 1280;
+  flex: none;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;

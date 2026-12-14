@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { useSound } from '../../hooks/useSound';
 import { cls } from '../../utils/cls';
 import { HouseShell } from '../HouseShell';
-import { FACE_IDS, FACE_META, FaceArt, type FaceId } from '../SquishFace';
+import { PRAISE } from '../praise';
 import { shuffle } from '../shuffle';
 import { WinBanner } from '../WinBanner';
+import { FACE_IDS, FACE_META, FaceArt, type FaceId } from './icons';
 import styles from './GreenHouse.module.css';
 
 type Card = {
@@ -85,15 +86,17 @@ export const GreenHouse = ({ alreadyDone, onBack, onWin }: GreenHouseProps) => {
       tone="green"
       kicker="Зелёный домик"
       title="Мягкие пары"
-      lead="Переверни карточки и найди пары. Здесь только зима, какао и сквиши."
+      lead="Маленькие карточки. Найди пары: сквиш, луна, какао, звезда, варежка и ёлка."
       alreadyDone={alreadyDone && !won}
       onBack={onBack}
     >
       {won ? (
         <WinBanner
-          title="Все пары нашлись"
-          text={`Двенадцать карточек легли по местам за ${moves} ходов. Зелёный домик тихо радуется.`}
+          praise={PRAISE.green}
+          detail={`Все пары нашлись за ${moves} ходов. Зелёный домик тихо радуется.`}
+          onBack={onBack}
           onAgain={handleAgain}
+          squish
         />
       ) : (
         <>

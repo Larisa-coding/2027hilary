@@ -3,61 +3,6 @@
   gap: 12px;
 }
 
-.count {
-  margin: 0;
-  font-weight: 800;
-  color: #4d86e8;
-}
-
-.prompt {
-  margin: 0;
-  font-size: 1.2rem;
-}
-
-.options {
-  display: grid;
-  gap: 8px;
-}
-
-.option {
-  min-height: 56px;
-  border: 2px solid transparent;
-  border-radius: 18px;
-  padding: 12px 14px;
-  text-align: left;
-  font-weight: 800;
-  font-size: 1.05rem;
-  background: #fff;
-  color: #24324a;
-  box-shadow: 0 4px 0 rgba(77, 134, 232, 0.18);
-}
-
-.miss {
-  opacity: 0.45;
-}
-
-.right {
-  border-color: #2f9a62;
-  background: #e9fff3;
-}
-
-.note {
-  margin: 0;
-  font-weight: 700;
-  min-height: 1.4em;
-}
-
-.next {
-  min-height: 52px;
-  border: 0;
-  border-radius: 999px;
-  padding: 12px 18px;
-  background: linear-gradient(180deg, #d7e8ff, #8eb6ff);
-  color: #1d3f86;
-  font-weight: 800;
-  box-shadow: 0 5px 0 #6f97e0;
-}
-
 .field {
   position: relative;
   height: min(52dvh, 420px);
@@ -73,17 +18,21 @@
   position: absolute;
   left: 0;
   top: 0;
-  width: 76px;
-  height: 76px;
+  width: 84px;
+  height: 84px;
   border: 0;
   padding: 0;
   background: transparent;
   filter: drop-shadow(0 6px 0 rgba(20, 30, 60, 0.25));
 }
 
+.floater:active {
+  filter: brightness(1.12);
+}
+
 .face {
-  width: 76px;
-  height: 76px;
+  width: 84px;
+  height: 84px;
 }
 
 .goal {
