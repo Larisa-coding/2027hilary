@@ -1,0 +1,55 @@
+.wrap {
+  padding: 8px 4px 16px;
+}
+
+.lead,
+.count {
+  margin: 0 0 8px;
+}
+
+.count {
+  font-weight: 800;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.card,
+.open {
+  aspect-ratio: 3 / 4;
+  min-height: 72px;
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #16325a;
+  color: #ffd78a;
+}
+
+.open {
+  background: #f4fbff;
+}
+
+.card svg,
+.open svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.back {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 1.4rem;
+}
+
+@media (max-width: 420px) {
+  .board {
+    gap: 6px;
+  }
+}

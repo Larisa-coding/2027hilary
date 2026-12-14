@@ -1,0 +1,245 @@
+.stage {
+  position: relative;
+  min-height: 640px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #071428;
+}
+
+.arena {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(40% 30% at 50% 0%, rgba(255, 241, 196, 0.28), transparent 70%),
+    linear-gradient(180deg, #10284a, #071428 46%);
+}
+
+.lights {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 4px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.lights i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff1c4;
+  box-shadow: 0 0 14px 5px rgba(255, 214, 120, 0.85);
+}
+
+.lights i::after {
+  content: "";
+  display: block;
+  width: 3px;
+  height: 14px;
+  margin: 14px auto 0;
+  background: #d7e4f2;
+}
+
+.rink {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 36px;
+  height: 250px;
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent 22%),
+    repeating-linear-gradient(90deg, transparent 0 18px, rgba(255, 255, 255, 0.28) 18px 20px),
+    linear-gradient(180deg, #f7fbff, #9fd6ef 70%, #e7f4fb);
+  box-shadow:
+    0 0 0 8px #f4fbff,
+    0 0 0 16px #c44545,
+    0 0 0 22px #d7e4f2,
+    0 18px 0 #1a3a62;
+}
+
+.centerLine,
+.blueLineLeft,
+.blueLineRight {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  width: 4px;
+}
+
+.centerLine {
+  left: 50%;
+  background: #c44545;
+}
+
+.blueLineLeft { left: 32%; background: #2f6fbf; }
+.blueLineRight { right: 32%; background: #2f6fbf; }
+
+.faceoff,
+.circleLeft,
+.circleRight {
+  position: absolute;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+}
+
+.faceoff {
+  left: 50%;
+  top: 50%;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+}
+
+.circleLeft,
+.circleRight {
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  margin-top: -23px;
+  border-color: #c44545;
+}
+
+.circleLeft { left: 18%; }
+.circleRight { right: 18%; }
+
+.goalLeft,
+.goalRight {
+  position: absolute;
+  top: 50%;
+  width: 36px;
+  height: 78px;
+  transform: translateY(-50%);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 5px, rgba(255, 255, 255, 0.7) 5px 6px),
+    repeating-linear-gradient(0deg, transparent 0 5px, rgba(255, 255, 255, 0.7) 5px 6px);
+}
+
+.goalLeft {
+  left: 6px;
+  border: 3px solid #f7fbff;
+  border-left: 0;
+}
+
+.goalRight {
+  right: 6px;
+  border: 3px solid #f7fbff;
+  border-right: 0;
+}
+
+.puck {
+  position: absolute;
+  left: 24%;
+  top: 46%;
+  width: 28px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #666, #111 70%);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.28);
+}
+
+.shot {
+  animation: puck-shot 0.7s ease-in forwards;
+}
+
+.crowd {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 150px;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 30%),
+    linear-gradient(180deg, #d7f4ff, #8ecae6);
+  border-bottom: 8px solid #c44545;
+}
+
+.skaterA,
+.skaterB,
+.skaterC {
+  position: absolute;
+  bottom: 16px;
+  width: 18px;
+  height: 26px;
+  border-radius: 8px 8px 4px 4px;
+  background: #1d4e89;
+  animation: skate-by 7s linear infinite;
+}
+
+.skaterB {
+  bottom: 48px;
+  background: #c44545;
+  animation-duration: 5.5s;
+  animation-direction: reverse;
+}
+
+.skaterC {
+  bottom: 78px;
+  background: #1e6b45;
+  animation-duration: 8.5s;
+}
+
+.card {
+  padding-top: 8px;
+  text-align: center;
+}
+
+.card svg,
+.card img {
+  width: 140px;
+  height: 168px;
+  display: block;
+  margin: 0 auto;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 12px;
+}
+
+.credit {
+  display: block;
+  margin-top: 4px;
+  color: #d5e4f8;
+  font-size: 0.72rem;
+}
+
+.playerName {
+  margin-top: 4px;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.dock {
+  position: relative;
+  z-index: 2;
+  margin: 8px;
+  border-radius: 18px;
+  background: rgba(7, 18, 40, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+@keyframes skate-by {
+  from { left: -10%; }
+  to { left: 108%; }
+}
+
+.replay {
+  margin: 0;
+  padding: 12px 16px 0;
+  color: var(--amber-2);
+  font-weight: 700;
+}
+
+@keyframes puck-shot {
+  to {
+    left: 78%;
+    top: 42%;
+    transform: scale(0.75);
+  }
+}
+
+@media (min-width: 800px) {
+  .rink { height: 300px; left: 48px; right: 48px; }
+  .dock { margin: 8px; }
+}

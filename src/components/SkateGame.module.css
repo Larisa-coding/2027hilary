@@ -1,0 +1,158 @@
+.rink {
+  position: relative;
+  height: calc(100dvh - 150px);
+  min-height: 420px;
+  margin: 8px;
+  border-radius: 16px;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 18%),
+    repeating-linear-gradient(90deg, transparent 0 16px, rgba(255, 255, 255, 0.28) 16px 18px),
+    linear-gradient(180deg, #f7fbff, #9fd6ef 72%, #e7f4fb);
+  box-shadow:
+    inset 0 0 0 8px #f4fbff,
+    inset 0 0 0 14px #c44545;
+  touch-action: none;
+}
+
+.lights {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 8px;
+  height: 14px;
+  background:
+    radial-gradient(circle at 15% 50%, #fff1c4, transparent 60%),
+    radial-gradient(circle at 50% 50%, #fff1c4, transparent 60%),
+    radial-gradient(circle at 85% 50%, #fff1c4, transparent 60%);
+}
+
+.line {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  bottom: 8%;
+  width: 3px;
+  background: #c44545;
+}
+
+.cone,
+.npc,
+.skater,
+.net {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.cone {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px 4px 10px 10px;
+  background: linear-gradient(#ffb347, #c46a2a);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
+}
+
+.npc,
+.skater {
+  width: 28px;
+  height: 36px;
+  border-radius: 10px 10px 6px 6px;
+}
+
+.npc {
+  background: #1d4e89;
+  box-shadow: inset 0 -10px 0 #e6c15a;
+}
+
+.skater {
+  background: #c44545;
+  box-shadow: inset 0 -10px 0 #ffd78a, 0 0 0 3px rgba(7, 18, 40, 0.35);
+  z-index: 2;
+}
+
+.net {
+  transform: none;
+  border: 4px solid #f7fbff;
+  border-right: 6px solid #f4fbff;
+  border-radius: 4px 0 0 4px;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.85);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 7px, rgba(255, 255, 255, 0.8) 7px 8px),
+    repeating-linear-gradient(0deg, transparent 0 7px, rgba(255, 255, 255, 0.8) 7px 8px),
+    rgba(180, 220, 255, 0.25);
+  z-index: 2;
+}
+
+.mesh {
+  position: absolute;
+  inset: 0;
+}
+
+.crease {
+  position: absolute;
+  left: 72%;
+  top: 38%;
+  width: 16%;
+  height: 26%;
+  border-radius: 46% 8px 8px 46%;
+  background: radial-gradient(circle at 70% 50%, rgba(170, 230, 255, 0.95), rgba(40, 140, 230, 0.2) 72%);
+  box-shadow: 0 0 22px 8px rgba(120, 210, 255, 0.8);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hint {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  z-index: 4;
+  max-width: 48%;
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgba(7, 18, 40, 0.78);
+  font-size: 0.82rem;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.puck {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #5a5a5a, #111 70%);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+  z-index: 3;
+}
+
+.stick {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: rgba(7, 18, 40, 0.42);
+  border: 3px solid rgba(255, 255, 255, 0.7);
+  touch-action: none;
+  z-index: 4;
+}
+
+.knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  border-radius: 50%;
+  background: #f4fbff;
+  box-shadow: 0 4px 0 rgba(7, 18, 40, 0.35);
+}
+
+@media (max-width: 420px) {
+  .rink { margin: 4px; min-height: 460px; }
+  .stick { width: 104px; height: 104px; }
+}

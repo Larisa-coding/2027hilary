@@ -1,0 +1,105 @@
+.quiz {
+  width: min(720px, 100%);
+  margin: 12px auto 28px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.count {
+  font-weight: 800;
+  color: var(--amber-2);
+}
+
+.dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.dotNow {
+  background: var(--amber);
+}
+
+.dotDone {
+  background: var(--pine-2);
+}
+
+.prompt {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  min-height: 58px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: rgba(8, 22, 44, 0.55);
+  color: white;
+  font-weight: 700;
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.letter {
+  flex: 0 0 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #2a1c04;
+  font-weight: 800;
+}
+
+.miss {
+  border-color: #e0a25a;
+  opacity: 0.55;
+}
+
+.right {
+  border-color: #7ddea0;
+  background: rgba(46, 140, 90, 0.38);
+}
+
+.feedback {
+  min-height: 3.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kind {
+  font-weight: 800;
+  color: var(--amber-2);
+}
+
+.hint {
+  color: var(--muted);
+}
+
+.quiz > .btn {
+  align-self: flex-start;
+}
