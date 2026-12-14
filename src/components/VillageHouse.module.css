@@ -1,0 +1,104 @@
+.house {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: center;
+}
+
+.art {
+  width: 100%;
+  filter: drop-shadow(0 12px 0 rgba(0, 0, 0, 0.12));
+}
+
+.art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sign {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(28, 16, 8, 0.78);
+  color: #fff8e8;
+  font-weight: 800;
+  font-size: 0.98rem;
+}
+
+.hint {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 42px;
+  display: block;
+  padding: 4px 8px;
+  border-radius: 10px;
+  background: rgba(7, 18, 40, 0.78);
+  color: var(--snow);
+  font-size: 0.82rem;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.house:hover .hint,
+.house:focus-visible .hint {
+  opacity: 1;
+}
+
+.badge,
+.lock {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.badge {
+  background: var(--pine-2);
+  color: white;
+}
+
+.lock {
+  background: #2a241c;
+  color: var(--amber-2);
+}
+
+.done .art {
+  filter: drop-shadow(0 0 10px rgba(125, 222, 160, 0.75));
+}
+
+.locked .art {
+  filter: grayscale(0.35) brightness(0.86);
+}
+
+.house:hover,
+.house:focus-visible {
+  transform: translateY(-4px);
+}
+
+.house:hover .art,
+.house:focus-visible .art {
+  filter: drop-shadow(0 0 14px rgba(255, 211, 122, 0.9));
+}
+
+@media (hover: none) {
+  .hint {
+    opacity: 1;
+  }
+
+  .house:hover,
+  .house:focus-visible {
+    transform: none;
+  }
+}

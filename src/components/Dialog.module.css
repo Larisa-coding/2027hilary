@@ -1,0 +1,33 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(4, 10, 24, 0.72);
+}
+
+.card {
+  width: min(560px, 100%);
+  max-height: min(86vh, 760px);
+  overflow: auto;
+  padding: 20px 18px 18px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(18, 40, 74, 0.98), rgba(8, 22, 46, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+.card h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.25rem, 3vw, 1.7rem);
+}
+
+.card p {
+  font-size: 1.05rem;
+}
+
+.card :global(.btn) {
+  margin-top: 16px;
+}

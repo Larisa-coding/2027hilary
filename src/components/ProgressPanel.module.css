@@ -1,0 +1,55 @@
+.list {
+  list-style: none;
+  margin: 14px 0 18px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 54px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  opacity: 0.72;
+}
+
+.earned {
+  opacity: 1;
+  background: rgba(47, 154, 98, 0.2);
+}
+
+.icon {
+  width: 54px;
+  height: 54px;
+}
+
+.icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.item strong {
+  display: block;
+  font-size: 1.15rem;
+}
+
+.item small {
+  display: block;
+  color: var(--muted);
+}
+
+.item em {
+  font-style: normal;
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--amber-2);
+}
+
+.count {
+  color: var(--muted);
+}
