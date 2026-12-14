@@ -43,8 +43,16 @@ html {
 
 html.trial-lock,
 html.trial-lock body,
-html.trial-lock #root {
+html.trial-lock #root,
+html.village-lock,
+html.village-lock body {
   overscroll-behavior: none;
+}
+
+html.village-lock,
+html.village-lock body {
+  overflow: hidden;
+  height: 100%;
 }
 
 body {

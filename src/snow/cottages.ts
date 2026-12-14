@@ -15,8 +15,8 @@ export type CottageSpot = {
 export const COTTAGES: CottageSpot[] = [
   {
     id: 'red',
-    tag: 'РобоЛоги',
-    aria: 'Красный домик, РобоЛоги',
+    tag: 'Роблокс',
+    aria: 'Красный домик, Роблокс',
     left: 5,
     top: 11,
     width: 38,
@@ -42,8 +42,8 @@ export const COTTAGES: CottageSpot[] = [
   },
   {
     id: 'yellow',
-    tag: 'Башня',
-    aria: 'Жёлтый домик, башня сквишей',
+    tag: 'Волшебство',
+    aria: 'Жёлтый домик, волшебная школа',
     left: 6,
     top: 56,
     width: 38,

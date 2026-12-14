@@ -28,7 +28,7 @@ export const App = () => {
   const [world, setWorld] = useState<World>('snow');
 
   useEffect(() => {
-    document.title = world === 'snow' ? 'Снежная деревня Хилари' : COPY.shareTitle;
+    document.title = world === 'snow' ? 'Снежная деревня Иларии' : COPY.shareTitle;
   }, [world]);
 
   useEffect(() => {
@@ -83,13 +83,13 @@ export const App = () => {
     <>
       <SoundControl />
       <div hidden={world !== 'snow'}>
-        <SnowExperience onMark={handleOpenMark} />
+        <SnowExperience visible={world === 'snow'} onMark={handleOpenMark} />
       </div>
       {world === 'mark' && screen === 'boot' && <div className="boot">{COPY.boot}</div>}
       {world === 'mark' && screen !== 'boot' && (
         <>
           <button type="button" className="btn btnSecondary toSnow" onClick={handleOpenSnow} data-testid="to-snow">
-            К деревне Хилари
+            К деревне Иларии
           </button>
           {screen === 'gate' && (
             <StartScreen

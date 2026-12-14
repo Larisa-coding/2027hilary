@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
 import { cls } from '../utils/cls';
 import { COTTAGES, type CottageId } from './cottages';
 import { clearedRatio, eraseStroke, paintSnow, type Point } from './snowPaint';
@@ -9,12 +9,18 @@ const REVEAL_AT = 0.32;
 type SnowVillageProps = {
   revealed: boolean;
   done: Record<CottageId, boolean>;
+  visible: boolean;
   onReveal: () => void;
   onOpen: (id: CottageId) => void;
   onMark: () => void;
 };
 
-export const SnowVillage = ({ revealed, done, onReveal, onOpen, onMark }: SnowVillageProps) => {
+const readFrame = () => ({
+  width: window.innerWidth,
+  height: window.innerHeight,
+});
+
+export const SnowVillage = ({ revealed, done, visible, onReveal, onOpen, onMark }: SnowVillageProps) => {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const revealedRef = useRef(revealed);
@@ -22,7 +28,21 @@ export const SnowVillage = ({ revealed, done, onReveal, onOpen, onMark }: SnowVi
   const lastRef = useRef<Point | null>(null);
   const readyRef = useRef(false);
   const [ratio, setRatio] = useState(revealed ? 1 : 0);
+  const [frame] = useState(readFrame);
   const sampleAt = useRef(0);
+
+  useLayoutEffect(() => {
+    if (!visible) return undefined;
+    document.documentElement.classList.add('village-lock');
+    const blockScroll = (event: TouchEvent) => {
+      event.preventDefault();
+    };
+    document.addEventListener('touchmove', blockScroll, { passive: false });
+    return () => {
+      document.documentElement.classList.remove('village-lock');
+      document.removeEventListener('touchmove', blockScroll);
+    };
+  }, [visible]);
 
   revealedRef.current = revealed;
   const doneCount = COTTAGES.filter((cottage) => done[cottage.id]).length;
@@ -33,31 +53,17 @@ export const SnowVillage = ({ revealed, done, onReveal, onOpen, onMark }: SnowVi
     if (!stage || !canvas) return;
 
     const fit = () => {
+      if (readyRef.current) return;
       const rect = stage.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const width = Math.max(1, Math.round(rect.width * dpr));
       const height = Math.max(1, Math.round(rect.height * dpr));
       if (rect.width < 2 || rect.height < 2) return;
 
-      const sameSize = canvas.width === width && canvas.height === height;
-      if (sameSize && readyRef.current) return;
-
-      let snapshot: HTMLCanvasElement | null = null;
-      if (readyRef.current && canvas.width > 0 && canvas.height > 0) {
-        snapshot = document.createElement('canvas');
-        snapshot.width = canvas.width;
-        snapshot.height = canvas.height;
-        snapshot.getContext('2d')?.drawImage(canvas, 0, 0);
-      }
-
       canvas.width = width;
       canvas.height = height;
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
-      if (snapshot) {
-        ctx.drawImage(snapshot, 0, 0, width, height);
-        return;
-      }
       if (revealedRef.current) {
         ctx.clearRect(0, 0, width, height);
         readyRef.current = true;
@@ -106,6 +112,7 @@ export const SnowVillage = ({ revealed, done, onReveal, onOpen, onMark }: SnowVi
 
   const handlePointerDown = (event: PointerEvent<HTMLCanvasElement>) => {
     if (revealed) return;
+    if (event.cancelable) event.preventDefault();
     event.currentTarget.setPointerCapture(event.pointerId);
     drawingRef.current = true;
     const point = localPoint(event);
@@ -131,7 +138,10 @@ export const SnowVillage = ({ revealed, done, onReveal, onOpen, onMark }: SnowVi
     sample();
   };
 
-  const handleMelt = () => onReveal();
+  const handleMelt = (event: MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
+    onReveal();
+  };
   const handleMark = () => onMark();
 
   const hint = revealed
@@ -140,9 +150,12 @@ export const SnowVillage = ({ revealed, done, onReveal, onOpen, onMark }: SnowVi
       ? 'Ещё немного — снег уже сдаётся.'
       : 'Потри снег пальцем или мышкой.';
 
+  const stageWidth = Math.min(frame.width, (frame.height * 720) / 1280);
+  const stageHeight = (stageWidth * 1280) / 720;
+
   return (
-    <div className={styles.screen}>
-      <div className={styles.stage} ref={stageRef}>
+    <div className={styles.screen} style={{ width: frame.width, height: frame.height }} data-testid="snow-screen">
+      <div className={styles.stage} ref={stageRef} style={{ width: stageWidth, height: stageHeight }}>
         <img className={styles.photo} src="/village.jpg" alt="Пять конфетных домиков на снежных холмах в сумерках" draggable={false} />
         <canvas
           ref={canvasRef}

@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import { type CottageId } from './cottages';
+import { YellowHouse } from './hp/YellowHouse';
+import { PurpleHouse } from './hunt/PurpleHouse';
 import { BlueHouse } from './magic/BlueHouse';
 import { GreenHouse } from './memory/GreenHouse';
-import { PurpleHouse } from './hunt/PurpleHouse';
 import { RedHouse } from './robo/RedHouse';
 import { SnowVillage } from './SnowVillage';
-import { YellowHouse } from './tower/YellowHouse';
 
 type SnowExperienceProps = {
   onMark: () => void;
+  visible: boolean;
 };
 
 const emptyDone = (): Record<CottageId, boolean> => ({
@@ -19,7 +20,7 @@ const emptyDone = (): Record<CottageId, boolean> => ({
   purple: false,
 });
 
-export const SnowExperience = ({ onMark }: SnowExperienceProps) => {
+export const SnowExperience = ({ onMark, visible }: SnowExperienceProps) => {
   const [revealed, setRevealed] = useState(false);
   const [house, setHouse] = useState<CottageId | null>(null);
   const [done, setDone] = useState(emptyDone);
@@ -55,6 +56,7 @@ export const SnowExperience = ({ onMark }: SnowExperienceProps) => {
       onReveal={handleReveal}
       onOpen={handleOpen}
       onMark={onMark}
+      visible={visible}
     />
   );
 };

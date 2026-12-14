@@ -2,19 +2,25 @@ import { SquishFace } from './SquishFace';
 import styles from './WinBanner.module.css';
 
 type WinBannerProps = {
-  title: string;
-  text: string;
+  praise: string;
+  detail: string;
+  onBack: () => void;
   onAgain?: () => void;
+  squish?: boolean;
 };
 
-export const WinBanner = ({ title, text, onAgain }: WinBannerProps) => {
+export const WinBanner = ({ praise, detail, onBack, onAgain, squish = false }: WinBannerProps) => {
+  const handleBack = () => onBack();
   const handleAgain = () => onAgain?.();
 
   return (
     <div className={styles.win} role="status" data-testid="win-banner">
-      <SquishFace color="#ff8fab" className={styles.face} title="Сквиш радуется" />
-      <h2>{title}</h2>
-      <p>{text}</p>
+      {squish ? <SquishFace color="#ff8fab" className={styles.face} title="Сквиш радуется" /> : <p className={styles.star}>★</p>}
+      <h2>{praise}</h2>
+      <p>{detail}</p>
+      <button type="button" className={styles.back} onClick={handleBack} data-testid="praise-back">
+        К деревне
+      </button>
       {onAgain && (
         <button type="button" className={styles.again} onClick={handleAgain}>
           Ещё раз
