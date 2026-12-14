@@ -97,6 +97,16 @@ p {
   border: 0;
 }
 
+.toSnow {
+  position: fixed;
+  z-index: 80;
+  top: 8px;
+  left: 8px;
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+}
+
 .boot {
   min-height: 100vh;
   display: grid;
