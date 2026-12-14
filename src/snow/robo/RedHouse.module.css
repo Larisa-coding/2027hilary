@@ -1,0 +1,95 @@
+.play {
+  display: grid;
+  gap: 12px;
+}
+
+.count {
+  margin: 0;
+  font-weight: 800;
+  color: #e25b73;
+}
+
+.prompt {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.log,
+.options,
+.steps {
+  display: grid;
+  gap: 8px;
+}
+
+.log button,
+.option,
+.step {
+  min-height: 52px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 700;
+  background: #fff;
+  color: #4a3148;
+  box-shadow: 0 4px 0 rgba(226, 91, 115, 0.15);
+}
+
+.log {
+  padding: 10px;
+  border-radius: 20px;
+  background: #fff7fb;
+  border: 2px dashed #f0b3c8;
+}
+
+.log button {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.miss {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.right {
+  border-color: #2f9a62;
+  background: #e9fff3;
+}
+
+.tape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 36px;
+}
+
+.chip {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #ffe4ea;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.note {
+  margin: 0;
+  min-height: 1.4em;
+  font-weight: 700;
+}
+
+.next {
+  min-height: 52px;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  background: linear-gradient(180deg, #ffd0dc, #ff8fab);
+  color: #5c2033;
+  font-weight: 800;
+  box-shadow: 0 5px 0 #e07a96;
+}
+
+.used {
+  opacity: 0.4;
+}

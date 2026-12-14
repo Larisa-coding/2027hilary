@@ -1,0 +1,289 @@
+.clue {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: #fff;
+  font-weight: 700;
+  line-height: 1.4;
+  box-shadow: 0 6px 0 rgba(161, 93, 206, 0.16);
+}
+
+.rooms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.room {
+  flex: 0 0 auto;
+  min-height: 42px;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #5a3678;
+  font-weight: 800;
+}
+
+.roomOn {
+  background: #c9a0e8;
+  color: #2d143c;
+}
+
+.scene {
+  display: grid;
+  gap: 10px;
+}
+
+.art {
+  position: relative;
+  height: 210px;
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.hall {
+  background: linear-gradient(180deg, #f8d7ea 0%, #d7b4ee 70%, #c9a0e8 70%, #b889d4 100%);
+}
+
+.kitchen {
+  background: linear-gradient(180deg, #fff6e4 0 58%, #e7b07a 58% 100%);
+}
+
+.bedroom {
+  background: linear-gradient(180deg, #f3e9ff 0 62%, #e7d4c4 62% 100%);
+}
+
+.living {
+  background: linear-gradient(180deg, #ffe8f4 0 64%, #f0c3d4 64% 100%);
+}
+
+.bath {
+  background: linear-gradient(180deg, #e7f6ff 0 48%, #d5e8f4 48% 100%);
+}
+
+.prop {
+  position: absolute;
+  border-radius: 16px;
+}
+
+.rug {
+  left: 16%;
+  right: 16%;
+  bottom: 16px;
+  height: 28px;
+  background: #e25b73;
+  border-radius: 999px;
+}
+
+.notePaper {
+  left: 38%;
+  bottom: 28px;
+  width: 54px;
+  height: 36px;
+  background: #fffef6;
+  border-radius: 4px;
+  box-shadow: 0 4px 0 rgba(90, 40, 70, 0.12);
+}
+
+.door {
+  top: 18px;
+  left: 50%;
+  width: 78px;
+  height: 128px;
+  transform: translateX(-50%);
+  background: #8a5a3c;
+  border-radius: 10px 10px 2px 2px;
+  box-shadow: inset -10px 0 0 rgba(0, 0, 0, 0.08);
+}
+
+.knob {
+  top: 78px;
+  left: calc(50% + 18px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffe08a;
+}
+
+.mug {
+  width: 58px;
+  height: 52px;
+  right: 18%;
+  bottom: 78px;
+  background: #fff;
+  border-radius: 0 0 18px 18px;
+  box-shadow: inset 0 -18px 0 #c68642, 8px 16px 0 -6px #f3d2b0;
+}
+
+.steam {
+  right: 22%;
+  bottom: 136px;
+  width: 8px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 14px 6px 0 rgba(255, 255, 255, 0.7);
+}
+
+.cookie {
+  left: 18%;
+  bottom: 86px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e0a15a;
+  box-shadow: inset 8px 8px 0 #c68642;
+}
+
+.bed {
+  left: 8%;
+  right: 8%;
+  bottom: 18px;
+  height: 78px;
+  background: #fff;
+  border-radius: 22px 22px 10px 10px;
+  box-shadow: 0 8px 0 #e7d4c4;
+}
+
+.pillow {
+  left: 14%;
+  bottom: 72px;
+  width: 72px;
+  height: 40px;
+  background: #ffb4d4;
+  border-radius: 18px;
+}
+
+.bedSquish {
+  left: 46%;
+  bottom: 70px;
+  width: 64px;
+  height: 64px;
+}
+
+.sofa {
+  left: 8%;
+  right: 22%;
+  bottom: 22px;
+  height: 72px;
+  background: #c43b62;
+  border-radius: 20px 20px 10px 10px;
+}
+
+.sofaBack {
+  left: 8%;
+  right: 22%;
+  bottom: 78px;
+  height: 28px;
+  background: #a12e52;
+  border-radius: 16px 16px 0 0;
+}
+
+.lights {
+  top: 14px;
+  left: 10%;
+  right: 10%;
+  height: 18px;
+  background: repeating-linear-gradient(
+    90deg,
+    #ffe08a 0 12px,
+    transparent 12px 22px,
+    #ff8fab 22px 34px,
+    transparent 34px 46px,
+    #8ee0c0 46px 58px,
+    transparent 58px 70px
+  );
+}
+
+.mirror {
+  top: 16px;
+  left: 16%;
+  width: 70px;
+  height: 84px;
+  border-radius: 40px;
+  background: #f7fbff;
+  box-shadow: 0 0 0 6px #d7c4f0;
+}
+
+.towel {
+  top: 28px;
+  right: 14%;
+  width: 28px;
+  height: 70px;
+  border-radius: 8px;
+  background: #ff8fab;
+}
+
+.tub {
+  left: 16%;
+  right: 12%;
+  bottom: 16px;
+  height: 86px;
+  background: #fff;
+  border-radius: 16px 16px 36px 36px;
+  box-shadow: inset 0 0 0 6px #d5e4f2;
+}
+
+.water {
+  left: 20%;
+  right: 16%;
+  bottom: 28px;
+  height: 48px;
+  border-radius: 12px 12px 28px 28px;
+  background: linear-gradient(180deg, #bfe6ff, #7ec8ef);
+}
+
+.bubbles {
+  left: 28%;
+  bottom: 58px;
+  width: 16px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+  box-shadow:
+    26px 4px 0 #fff,
+    48px -8px 0 rgba(255, 255, 255, 0.9),
+    14px -16px 0 rgba(255, 255, 255, 0.85);
+}
+
+.faucet {
+  left: 42%;
+  bottom: 96px;
+  width: 16px;
+  height: 22px;
+  border-radius: 6px 6px 0 0;
+  background: #c9d5e2;
+}
+
+.object {
+  position: relative;
+  z-index: 1;
+  min-height: 56px;
+  border: 0;
+  border-radius: 18px;
+  padding: 12px 14px;
+  background: #fff;
+  color: #4a3148;
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-align: left;
+  box-shadow: 0 5px 0 rgba(161, 93, 206, 0.22);
+}
+
+.path {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #7a4e96;
+}
+
+.path span[data-on='true'] {
+  color: #4a3148;
+  background: #fff;
+  border-radius: 999px;
+  padding: 2px 8px;
+}

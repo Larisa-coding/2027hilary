@@ -1,0 +1,47 @@
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  font-weight: 800;
+  color: #21764a;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.card {
+  aspect-ratio: 3 / 4;
+  border: 0;
+  border-radius: 16px;
+  padding: 6px;
+  background: linear-gradient(180deg, #fff, #e7fff2);
+  box-shadow: 0 4px 0 rgba(47, 154, 98, 0.2);
+  display: grid;
+  place-items: center;
+}
+
+.card:disabled {
+  cursor: default;
+}
+
+.back {
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 45%, #fff 0 18%, transparent 19%),
+    radial-gradient(circle at 50% 50%, #b7ead0 0 46%, #7dcfab 47% 70%, transparent 71%);
+}
+
+.art {
+  width: 86%;
+  height: 86%;
+}
+
+.locked {
+  outline: 3px solid #2f9a62;
+}
